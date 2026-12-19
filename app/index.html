@@ -322,8 +322,8 @@
       }
     };
     run().catch(handleError);
-  </script>
-</body> <style>
+ </script>
+ <style>
   #mobile-controls {
     position: fixed;
     inset: 0;
@@ -362,7 +362,19 @@
   #btn-z { width: 68px; height: 68px; right: 24px;  bottom: 85px; border-radius: 50%; }
   #btn-x { width: 64px; height: 64px; right: 104px; bottom: 35px; border-radius: 50%; }
   #btn-c { width: 56px; height: 56px; right: 108px; bottom: 114px; border-radius: 50%; }
+  /* Ust Orta/Sag: Klavye ve Enter Tuslari */
+  #btn-kb    { width: 88px; height: 42px; right: 118px; top: 14px; font-size: 14px; border-radius: 10px; }
+  #btn-enter { width: 88px; height: 42px; right: 20px;  top: 14px; font-size: 14px; border-radius: 10px; }
+  #hidden-kb-input {
+    position: fixed;
+    top: -100px;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
 </style>
+
+<input type="text" id="hidden-kb-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
 
 <div id="mobile-controls">
   <div class="m-btn" id="btn-up">▲</div>
@@ -372,6 +384,8 @@
   <div class="m-btn" id="btn-z">Z</div>
   <div class="m-btn" id="btn-x">X</div>
   <div class="m-btn" id="btn-c">C</div>
+  <div class="m-btn" id="btn-kb">KLAVYE</div>
+  <div class="m-btn" id="btn-enter">ENTER</div>
 </div>
 
 <script>
@@ -383,7 +397,8 @@
     'btn-right': { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 },
     'btn-z':     { key: 'z',          code: 'KeyZ',       keyCode: 90 },
     'btn-x':     { key: 'x',          code: 'KeyX',       keyCode: 88 },
-    'btn-c':     { key: 'c',          code: 'KeyC',       keyCode: 67 }
+    'btn-c':     { key: 'c',          code: 'KeyC',       keyCode: 67 },
+    'btn-enter': { key: 'Enter',      code: 'Enter',      keyCode: 13 }
   };
 
   const activeTouches = new Map();
@@ -402,6 +417,12 @@
     window.dispatchEvent(ev);
     const canvas = document.querySelector('canvas');
     if (canvas) canvas.dispatchEvent(ev);
+  }
+
+  function tapKey(key, code, keyCode) {
+    const info = { key, code, keyCode };
+    fireKey('keydown', info);
+    setTimeout(() => fireKey('keyup', info), 40);
   }
 
   function pressBtn(btnId) {
@@ -428,12 +449,43 @@
     return el && el.classList.contains('m-btn') ? el.id : null;
   }
 
+  const kbBtn = document.getElementById('btn-kb');
+  const kbInput = document.getElementById('hidden-kb-input');
+
+  kbBtn.addEventListener('touchstart', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    kbInput.value = '';
+    kbInput.focus();
+  }, { passive: false });
+
+  kbInput.addEventListener('input', e => {
+    const val = kbInput.value;
+    if (val.length > 0) {
+      const ch = val[val.length - 1];
+      const upper = ch.toUpperCase();
+      const code = /[A-Z]/.test(upper) ? 'Key' + upper : '';
+      tapKey(ch, code, upper.charCodeAt(0));
+      kbInput.value = '';
+    }
+  });
+
+  kbInput.addEventListener('keydown', e => {
+    if (e.key === 'Backspace' || e.keyCode === 8) {
+      tapKey('Backspace', 'Backspace', 8);
+    } else if (e.key === 'Enter' || e.keyCode === 13) {
+      tapKey('Enter', 'Enter', 13);
+      kbInput.blur();
+    }
+  });
+
   const container = document.getElementById('mobile-controls');
 
   container.addEventListener('touchstart', e => {
     e.preventDefault();
     for (const t of e.changedTouches) {
       const btnId = getBtnAt(t.clientX, t.clientY);
+      if (btnId === 'btn-kb') continue;
       activeTouches.set(t.identifier, btnId);
       pressBtn(btnId);
     }
@@ -446,8 +498,12 @@
       const currBtn = getBtnAt(t.clientX, t.clientY);
       if (prevBtn !== currBtn) {
         releaseBtn(prevBtn);
-        pressBtn(currBtn);
-        activeTouches.set(t.identifier, currBtn);
+        if (currBtn !== 'btn-kb') {
+          pressBtn(currBtn);
+          activeTouches.set(t.identifier, currBtn);
+        } else {
+          activeTouches.set(t.identifier, null);
+        }
       }
     }
   }, { passive: false });
@@ -464,5 +520,6 @@
   container.addEventListener('touchend', handleEnd, { passive: false });
   container.addEventListener('touchcancel', handleEnd, { passive: false });
 })();
-</script> 
+</script>
+</body> 
 </html>
