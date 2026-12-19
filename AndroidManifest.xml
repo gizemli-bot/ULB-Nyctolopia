@@ -57,6 +57,7 @@
         android:theme="@style/AppTheme">
         <activity
             android:name=".SplashActivity"
+            android:screenOrientation="landscape"
             android:exported="true"
             android:theme="@style/SplashTheme">
             <intent-filter>
@@ -65,7 +66,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
+        <activity android:screenOrientation="landscape"
             android:name=".MainActivity"
             android:exported="false" />
     </application>
