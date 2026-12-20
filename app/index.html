@@ -335,43 +335,44 @@
     font-family: "Courier New", Courier, monospace;
   }
   .nh-top-icon {
-    position: absolute;
+    position: fixed;
     pointer-events: auto;
-    left: 22px;
-    width: 38px;
-    height: 38px;
-    background: rgba(110, 110, 110, 0.72);
-    border: 3px solid rgba(35, 35, 35, 0.85);
-    border-radius: 6px;
+    left: 18px;
+    width: 36px;
+    height: 36px;
+    background: rgba(110, 110, 110, 0.78);
+    border: 3px solid #222;
+    box-shadow: inset 0 0 0 2px rgba(170, 170, 170, 0.35);
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #111;
     font-weight: 900;
-    font-size: 18px;
+    font-size: 17px;
     z-index: 1000005;
   }
   #nh-icon-toggle { top: 14px; }
-  #nh-icon-config { top: 60px; }
-  #nh-icon-kb     { top: 106px; font-size: 13px; }
-  #nh-icon-enter  { left: 68px; top: 14px; width: auto; padding: 0 10px; font-size: 12px; }
+  #nh-icon-config { top: 56px; }
+  #nh-icon-kb     { top: 98px; font-size: 14px; }
+  #nh-icon-enter  { left: 62px; top: 14px; width: auto; padding: 0 10px; font-size: 12px; }
 
   .nh-ctrl {
-    position: absolute;
+    position: fixed;
     pointer-events: auto;
     touch-action: none;
     transform-origin: center center;
   }
   .nh-circle-btn {
-    width: 68px;
-    height: 68px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
-    background: rgba(120, 120, 120, 0.85);
-    border: 4px solid rgba(40, 40, 40, 0.95);
-    box-shadow: inset 0 0 0 3px rgba(160, 160, 160, 0.4);
-    color: rgba(15, 15, 15, 0.92);
+    background: rgba(125, 125, 125, 0.85);
+    border: 4px solid #222;
+    box-shadow: inset 0 0 0 3px rgba(175, 175, 175, 0.45);
+    color: #141414;
     font-weight: 900;
-    font-size: 32px;
+    font-size: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -380,22 +381,22 @@
   .nh-dragging { outline: 2px dashed #ff0 !important; }
 
   #nh-analog-0 {
-    width: 140px;
-    height: 140px;
+    width: 136px;
+    height: 136px;
     border-radius: 50%;
-    background: rgba(110, 110, 110, 0.78);
-    border: 5px solid rgba(35, 35, 35, 0.95);
-    box-shadow: inset 0 0 0 14px rgba(85, 85, 85, 0.75), inset 0 0 0 18px rgba(35, 35, 35, 0.85);
+    background: rgba(110, 110, 110, 0.82);
+    border: 5px solid #222;
+    box-shadow: inset 0 0 0 14px rgba(85, 85, 85, 0.85), inset 0 0 0 18px #222;
     display: flex;
     align-items: center;
     justify-content: center;
   }
   #nh-stick-knob {
-    width: 54px;
-    height: 54px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    background: rgba(135, 135, 135, 0.95);
-    border: 4px solid rgba(30, 30, 30, 0.95);
+    background: rgba(140, 140, 140, 0.95);
+    border: 4px solid #1e1e1e;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -405,35 +406,35 @@
   }
 
   #nh-analog-1 {
-    width: 150px;
-    height: 150px;
+    width: 146px;
+    height: 146px;
     border-radius: 50%;
-    background: rgba(100, 100, 100, 0.65);
-    border: 4px solid rgba(35, 35, 35, 0.85);
+    background: rgba(95, 95, 95, 0.72);
+    border: 4px solid #222;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: 1fr 1fr 1fr;
   }
   .dpad-arm {
-    background: rgba(130, 130, 130, 0.92);
-    border: 3px solid rgba(30, 30, 30, 0.95);
+    background: rgba(135, 135, 135, 0.95);
+    border: 3px solid #1e1e1e;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #111;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 900;
   }
   .dpad-center {
-    background: rgba(130, 130, 130, 0.92);
+    background: rgba(135, 135, 135, 0.95);
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .dpad-center::after {
     content: "";
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
     border: 3px solid #222;
     background: #999;
@@ -444,22 +445,22 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 380px;
-    max-width: 85vw;
-    background: rgba(15, 15, 15, 0.85);
-    border: 3px solid rgba(255, 255, 255, 0.25);
-    padding: 16px 22px;
+    width: 360px;
+    max-width: 82vw;
+    background: rgba(12, 12, 12, 0.88);
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    padding: 14px 20px;
     color: #fff;
     pointer-events: auto;
     display: none;
     z-index: 1000004;
     text-shadow: 2px 2px 0 #000;
   }
-  #nh-config-panel h3 { margin: 0 0 14px 0; text-align: center; font-size: 20px; }
-  .cfg-row { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; font-size: 17px; font-weight: bold; }
-  .cfg-val-box { display: flex; align-items: center; gap: 10px; min-width: 95px; justify-content: space-between; }
+  #nh-config-panel h3 { margin: 0 0 12px 0; text-align: center; font-size: 19px; }
+  .cfg-row { display: flex; justify-content: space-between; align-items: center; margin: 9px 0; font-size: 16px; font-weight: bold; }
+  .cfg-val-box { display: flex; align-items: center; gap: 10px; min-width: 90px; justify-content: space-between; }
   .cfg-arrow { cursor: pointer; padding: 2px 6px; color: #fff; font-size: 18px; }
-  #cfg-reset { margin-top: 16px; text-align: center; font-size: 18px; font-weight: bold; cursor: pointer; padding: 6px; }
+  #cfg-reset { margin-top: 14px; text-align: center; font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px; }
   .nh-hidden .nh-ctrl { display: none !important; }
   #hidden-kb-input { position: fixed; top: -100px; left: 0; opacity: 0; pointer-events: none; }
 </style>
@@ -500,7 +501,7 @@
 </div><script>
 (function() {
   const DEFAULT_CFG = { mode: 'analog', btnScale: 3, analogScale: 3.5, analogType: 0, opacity: 0.50, swipe: true, pos: {} };
-  let cfg = JSON.parse(localStorage.getItem('nh_ctrl_cfg') || 'null') || JSON.parse(JSON.stringify(DEFAULT_CFG));
+  let cfg = JSON.parse(localStorage.getItem('nh_ctrl_cfg_v2') || 'null') || JSON.parse(JSON.stringify(DEFAULT_CFG));
   let configOpen = false, controlsVisible = true;
 
   const keyInfo = {
@@ -526,22 +527,38 @@
     if (down && !heldKeys[k]) { heldKeys[k] = true; sendKey('keydown', k); }
     else if (!down && heldKeys[k]) { heldKeys[k] = false; sendKey('keyup', k); }
   }
-  function saveCfg() { localStorage.setItem('nh_ctrl_cfg', JSON.stringify(cfg)); }
+  function saveCfg() { localStorage.setItem('nh_ctrl_cfg_v2', JSON.stringify(cfg)); }
 
-  function applyDefaultLayout() {
-    const w = window.innerWidth, h = window.innerHeight;
-    const setPos = (id, x, y) => {
-      const el = document.getElementById(id); if (!el) return;
-      const p = cfg.pos[cfg.mode + '_' + id] || { x, y };
-      el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
+  function applyLayout() {
+    const setAnchor = (id, styles) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const custom = cfg.pos[cfg.mode + '_' + id];
+      if (custom) {
+        el.style.right = 'auto'; el.style.bottom = 'auto';
+        el.style.left = custom.x + 'px'; el.style.top = custom.y + 'px';
+      } else {
+        el.style.left = styles.left || 'auto';
+        el.style.right = styles.right || 'auto';
+        el.style.top = styles.top || 'auto';
+        el.style.bottom = styles.bottom || 'auto';
+      }
     };
+
     if (cfg.mode === 'analog') {
-      setPos('nh-analog-0', 55, h - 185); setPos('nh-analog-1', 50, h - 190);
-      setPos('btn-z', w - 245, h - 110); setPos('btn-x', w - 170, h - 150); setPos('btn-c', w - 95, h - 190);
+      setAnchor('nh-analog-0', { left: '42px', bottom: '28px' });
+      setAnchor('nh-analog-1', { left: '38px', bottom: '24px' });
+      setAnchor('btn-z', { right: '185px', bottom: '32px' });
+      setAnchor('btn-x', { right: '108px', bottom: '74px' });
+      setAnchor('btn-c', { right: '30px',  bottom: '116px' });
     } else {
-      setPos('btn-left', 28, h - 92); setPos('btn-right', 110, h - 92);
-      setPos('btn-c', w - 170, h - 325); setPos('btn-z', w - 170, h - 247); setPos('btn-x', w - 92, h - 247);
-      setPos('btn-up', w - 92, h - 169); setPos('btn-down', w - 92, h - 91);
+      setAnchor('btn-left',  { left: '26px',  bottom: '22px' });
+      setAnchor('btn-right', { left: '104px', bottom: '22px' });
+      setAnchor('btn-c',     { right: '96px', bottom: '246px' });
+      setAnchor('btn-z',     { right: '96px', bottom: '170px' });
+      setAnchor('btn-x',     { right: '20px', bottom: '170px' });
+      setAnchor('btn-up',    { right: '20px', bottom: '96px' });
+      setAnchor('btn-down',  { right: '20px', bottom: '22px' });
     }
   }
 
@@ -561,7 +578,7 @@
     document.getElementById('val-analogType').textContent = cfg.analogType;
     document.getElementById('val-opacity').textContent = cfg.opacity.toFixed(2);
     document.getElementById('val-swipe').textContent = cfg.swipe ? 'ON' : 'OFF';
-    applyDefaultLayout();
+    applyLayout();
   }
 
   document.getElementById('nh-icon-toggle').addEventListener('touchstart', e => {
@@ -664,27 +681,29 @@
       if (configOpen && dragTarget) {
         e.preventDefault();
         const nx = Math.round(t.clientX - dragOffset.x), ny = Math.round(t.clientY - dragOffset.y);
+        dragTarget.style.right = 'auto'; dragTarget.style.bottom = 'auto';
         dragTarget.style.left = nx + 'px'; dragTarget.style.top = ny + 'px';
         cfg.pos[cfg.mode + '_' + dragTarget.id] = { x: nx, y: ny }; saveCfg(); return;
       }
       if (!cfg.swipe) continue;
       const prev = touchBtnMap.get(t.identifier), el = document.elementFromPoint(t.clientX, t.clientY), ctrl = el ? el.closest('.nh-ctrl') : null;
-      const dpadKey = el ? el.dataset.dpad : null, nextKey = dpadKey || (ctrl ? ctrl.dataset.key : null), nextEl = dpadKey ? el : ctrl;
-      if (prev && prev.key !== nextKey) {
-        prev.el.classList.remove('pressed'); setKeyState(prev.key, false);
-        if (nextKey) { nextEl.classList.add('pressed'); setKeyState(nextKey, true); touchBtnMap.set(t.identifier, { el: nextEl, key: nextKey }); }
-        else touchBtnMap.delete(t.identifier);
-      }
-    }
-  }, { passive: false });
-  function endOverlayTouch(e) {
-    dragTarget = null;
-    for (const t of e.changedTouches) {
-      const prev = touchBtnMap.get(t.identifier);
-      if (prev) { prev.el.classList.remove('pressed'); setKeyState(prev.key, false); touchBtnMap.delete(t.identifier); }
-    }
-  }document.getElementById('nh-overlay').addEventListener('touchend', endOverlayTouch);
+      const dpadKey = el ? el.dataset.dpad : null, nextKey = dpadKey || (ctrl ? ctrl.dataset.key : null), nextEl = dpadKey ? el : ctrl;if (prev && prev.key !== nextKey) {
+prev.el.classList.remove('pressed'); setKeyState(prev.key, false);
+if (nextKey) { nextEl.classList.add('pressed'); setKeyState(nextKey, true); touchBtnMap.set(t.identifier, { el: nextEl, key: nextKey }); }
+else touchBtnMap.delete(t.identifier);
+}
+}
+}, { passive: false });
+function endOverlayTouch(e) {
+dragTarget = null;
+for (const t of e.changedTouches) {
+const prev = touchBtnMap.get(t.identifier);
+if (prev) { prev.el.classList.remove('pressed'); setKeyState(prev.key, false); touchBtnMap.delete(t.identifier); }
+}
+}
+document.getElementById('nh-overlay').addEventListener('touchend', endOverlayTouch);
 document.getElementById('nh-overlay').addEventListener('touchcancel', endOverlayTouch);
+window.addEventListener('resize', applyLayout);
 renderState();
 })();
  </body> 
