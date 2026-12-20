@@ -330,7 +330,7 @@
   #nh-icon-enter { left: 62px; top: 14px; width: auto; padding: 0 10px; font-size: 12px; }
   .nh-ctrl { position: fixed; pointer-events: auto; touch-action: none; transform-origin: center center; }
   .nh-circle-btn { width: 64px; height: 64px; border-radius: 50%; background: rgba(125,125,125,0.85); border: 4px solid #222; box-shadow: inset 0 0 0 3px rgba(175,175,175,0.45); color: #141414; font-weight: 900; font-size: 30px; display: flex; align-items: center; justify-content: center; }
-  .nh-circle-btn.pressed, .dpad-arm.pressed { filter: brightness(1.35); }
+  .nh-circle-btn.pressed, .dpad-arm.pressed { filter: brightness(1.4); transform: scale(0.95); }
   .nh-dragging { outline: 2px dashed #ff0 !important; }
   #nh-analog-0 { width: 136px; height: 136px; border-radius: 50%; background: rgba(110,110,110,0.82); border: 5px solid #222; box-shadow: inset 0 0 0 14px rgba(85,85,85,0.85), inset 0 0 0 18px #222; display: flex; align-items: center; justify-content: center; }
   #nh-stick-knob { width: 52px; height: 52px; border-radius: 50%; background: rgba(140,140,140,0.95); border: 4px solid #1e1e1e; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #111; pointer-events: none; }
@@ -459,34 +459,31 @@
     setK('ArrowRight', dx > d); setK('ArrowLeft', dx < -d); setK('ArrowDown', dy > d); setK('ArrowUp', dy < -d);
   }
 
-  // Gelistirilmis Mesafe Tabanli Swipe Algilayici (Aradaki bosluklarda bile kesintisiz calisir)
-  function findNearestTarget(x, y, isSwipe) {
+  function findBtnAt(x, y, isSwipe) {
     if (!vis) return null;
-    const pad = isSwipe ? 26 : 6;
-    const candidates = document.querySelectorAll('.nh-circle-btn, .dpad-arm, #nh-icon-enter');
-    let best = null, bestDist = Infinity;
-    candidates.forEach(el => {
-      if (el.offsetParent === null) return;
+    const pad = isSwipe ? 36 : 8;
+    const list = document.querySelectorAll('.nh-circle-btn, .dpad-arm, #nh-icon-enter');
+    let best = null, minD = Infinity;
+    list.forEach(el => {
       const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return;
       if (x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad) {
         const d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
-        if (d < bestDist) { bestDist = d; best = el; }
+        if (d < minD) { minD = d; best = el; }
       }
     });
     return best;
   }
 
   const tMap = new Map(); let drag = null, off = { x: 0, y: 0 };
-  const ov = document.getElementById('nh-overlay');
-
-  ov.addEventListener('touchstart', e => {
+  window.addEventListener('touchstart', e => {
     for (const t of e.changedTouches) {
       if (cfgOpen) {
         const el = document.elementFromPoint(t.clientX, t.clientY), ct = el ? el.closest('.nh-ctrl') : null;
         if (ct) { e.preventDefault(); drag = ct; const r = ct.getBoundingClientRect(); off = { x: t.clientX - r.left, y: t.clientY - r.top }; }
         continue;
       }
-      const target = findNearestTarget(t.clientX, t.clientY, false);
+      const target = findBtnAt(t.clientX, t.clientY, false);
       if (target) {
         e.preventDefault();
         const k = target.dataset.dpad || target.dataset.key;
@@ -509,7 +506,7 @@
       const prev = tMap.get(t.identifier);
       if (!prev) continue;
       e.preventDefault();
-      const nextEl = findNearestTarget(t.clientX, t.clientY, true);
+      const nextEl = findBtnAt(t.clientX, t.clientY, true);
       const nextK = nextEl ? (nextEl.dataset.dpad || nextEl.dataset.key) : null;
       if (prev.el !== nextEl) {
         prev.el.classList.remove('pressed');
@@ -525,15 +522,15 @@
     }
   }, { passive: false });
 
-  const endOv = e => {
+  const endAll = e => {
     drag = null;
     for (const t of e.changedTouches) {
       const p = tMap.get(t.identifier);
       if (p) { p.el.classList.remove('pressed'); setK(p.k, false); tMap.delete(t.identifier); }
     }
   };
-  window.addEventListener('touchend', endOv);
-  window.addEventListener('touchcancel', endOv);
+  window.addEventListener('touchend', endAll);
+  window.addEventListener('touchcancel', endAll);
   render();
 })();
 </script>
