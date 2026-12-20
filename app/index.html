@@ -535,13 +535,25 @@
 })();
 </script>
 <style>
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+    position: fixed !important;
+    inset: 0 !important;
+    overscroll-behavior: none !important;
+    touch-action: none !important;
+    background: #000 !important;
+  }
   #nh-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 999999; user-select: none; -webkit-user-select: none; touch-action: none; font-family: "Courier New", monospace; }
-  .nh-top-icon { position: fixed; pointer-events: auto; left: 18px; width: 36px; height: 36px; background: rgba(110,110,110,0.8); border: 3px solid #222; box-shadow: inset 0 0 0 2px rgba(170,170,170,0.35); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #111; font-weight: 900; font-size: 17px; z-index: 1000005; }
+  .nh-top-icon { position: fixed; pointer-events: auto; left: 18px; width: 36px; height: 36px; background: rgba(110,110,110,0.85); border: 3px solid #222; box-shadow: inset 0 0 0 2px rgba(170,170,170,0.35); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #111; font-weight: 900; font-size: 17px; z-index: 1000010; }
   #nh-icon-toggle { top: 14px; } #nh-icon-config { top: 56px; }
-  #nh-icon-enter { left: 62px; top: 14px; width: auto; padding: 0 10px; font-size: 12px; }
+  #nh-icon-enter { left: 62px; top: 14px; width: auto; padding: 0 12px; font-size: 13px; }
   .nh-ctrl { position: fixed; pointer-events: auto; touch-action: none; transform-origin: center center; }
   .nh-circle-btn { width: 64px; height: 64px; border-radius: 50%; background: rgba(125,125,125,0.85); border: 4px solid #222; box-shadow: inset 0 0 0 3px rgba(175,175,175,0.45); color: #141414; font-weight: 900; font-size: 30px; display: flex; align-items: center; justify-content: center; }
-  .nh-circle-btn.pressed, .dpad-arm.pressed { filter: brightness(1.4); transform: scale(0.95); }
+  .nh-circle-btn.pressed, .dpad-arm.pressed, .nh-top-icon.pressed { filter: brightness(1.45); transform: scale(0.94); }
   .nh-dragging { outline: 2px dashed #ff0 !important; }
   #nh-analog-0 { width: 136px; height: 136px; border-radius: 50%; background: rgba(110,110,110,0.82); border: 5px solid #222; box-shadow: inset 0 0 0 14px rgba(85,85,85,0.85), inset 0 0 0 18px #222; display: flex; align-items: center; justify-content: center; }
   #nh-stick-knob { width: 52px; height: 52px; border-radius: 50%; background: rgba(140,140,140,0.95); border: 4px solid #1e1e1e; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #111; pointer-events: none; }
@@ -549,11 +561,11 @@
   .dpad-arm { background: rgba(135,135,135,0.95); border: 3px solid #1e1e1e; display: flex; align-items: center; justify-content: center; color: #111; font-size: 16px; font-weight: 900; }
   .dpad-center { background: rgba(135,135,135,0.95); display: flex; align-items: center; justify-content: center; }
   .dpad-center::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #222; background: #999; }
-  #nh-config-panel { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 360px; max-width: 82vw; background: rgba(12,12,12,0.88); border: 3px solid rgba(255,255,255,0.35); padding: 14px 20px; color: #fff; pointer-events: auto; display: none; z-index: 1000004; text-shadow: 2px 2px 0 #000; }
+  #nh-config-panel { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 360px; max-width: 82vw; background: rgba(12,12,12,0.9); border: 3px solid rgba(255,255,255,0.35); padding: 14px 20px; color: #fff; pointer-events: auto; display: none; z-index: 1000008; text-shadow: 2px 2px 0 #000; }
   #nh-config-panel h3 { margin: 0 0 12px 0; text-align: center; font-size: 19px; }
   .cfg-row { display: flex; justify-content: space-between; align-items: center; margin: 9px 0; font-size: 16px; font-weight: bold; }
   .cfg-val-box { display: flex; align-items: center; gap: 10px; min-width: 90px; justify-content: space-between; }
-  .cfg-arrow { cursor: pointer; padding: 2px 6px; color: #fff; font-size: 18px; }
+  .cfg-arrow { cursor: pointer; padding: 4px 8px; color: #fff; font-size: 18px; }
   #cfg-reset { margin-top: 14px; text-align: center; font-size: 17px; font-weight: bold; cursor: pointer; padding: 6px; }
   .nh-hidden .nh-ctrl { display: none !important; }
 </style>
@@ -587,8 +599,8 @@
 </div>
 <script>
 (function() {
-  const DEF = { mode: 'analog', btnScale: 3, analogScale: 3.5, analogType: 0, opacity: 0.50, swipe: true, pos: {} };
-  let cfg = JSON.parse(localStorage.getItem('nh_cfg_v3') || 'null') || JSON.parse(JSON.stringify(DEF));
+  const DEF = { mode: 'arrow', btnScale: 3, analogScale: 3.5, analogType: 0, opacity: 0.50, swipe: true, pos: {} };
+  let cfg = JSON.parse(localStorage.getItem('nh_cfg_v4') || 'null') || JSON.parse(JSON.stringify(DEF));
   let cfgOpen = false, vis = true;
   const kMap = { ArrowUp:[38,'ArrowUp'], ArrowDown:[40,'ArrowDown'], ArrowLeft:[37,'ArrowLeft'], ArrowRight:[39,'ArrowRight'], z:[90,'KeyZ'], x:[88,'KeyX'], c:[67,'KeyC'], Enter:[13,'Enter'] };
   const held = {};
@@ -604,7 +616,7 @@
     if (d && !held[k]) { held[k] = true; fire('keydown', k); }
     else if (!d && held[k]) { held[k] = false; fire('keyup', k); }
   }
-  function save() { localStorage.setItem('nh_cfg_v3', JSON.stringify(cfg)); }
+  function save() { localStorage.setItem('nh_cfg_v4', JSON.stringify(cfg)); }
 
   function place() {
     const set = (id, s) => {
@@ -613,6 +625,7 @@
       if (p) { el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; }
       else { el.style.left = s.l || 'auto'; el.style.right = s.r || 'auto'; el.style.top = s.t || 'auto'; el.style.bottom = s.b || 'auto'; }
     };
+    set('nh-icon-enter', { l: '62px', t: '14px' });
     if (cfg.mode === 'analog') {
       set('nh-analog-0', { l: '42px', b: '28px' }); set('nh-analog-1', { l: '38px', b: '24px' });
       set('btn-z', { r: '185px', b: '32px' }); set('btn-x', { r: '108px', b: '74px' }); set('btn-c', { r: '30px', b: '116px' });
@@ -639,26 +652,41 @@
     place();
   }
 
-  document.getElementById('nh-icon-toggle').ontouchstart = e => { e.preventDefault(); vis = !vis; document.getElementById('nh-overlay').classList.toggle('nh-hidden', !vis); };
-  document.getElementById('nh-icon-config').ontouchstart = e => { e.preventDefault(); cfgOpen = !cfgOpen; document.getElementById('nh-config-panel').style.display = cfgOpen ? 'block' : 'none'; document.querySelectorAll('.nh-ctrl').forEach(el => el.classList.toggle('nh-dragging', cfgOpen)); };
+  document.getElementById('nh-icon-toggle').addEventListener('touchstart', e => {
+    e.preventDefault(); e.stopPropagation();
+    vis = !vis;
+    document.getElementById('nh-overlay').classList.toggle('nh-hidden', !vis);
+  }, { passive: false });
 
-  document.querySelectorAll('.cfg-arrow').forEach(b => b.ontouchstart = e => {
-    e.preventDefault(); const k = b.dataset.cfg, d = +b.dataset.dir;
+  document.getElementById('nh-icon-config').addEventListener('touchstart', e => {
+    e.preventDefault(); e.stopPropagation();
+    cfgOpen = !cfgOpen;
+    document.getElementById('nh-config-panel').style.display = cfgOpen ? 'block' : 'none';
+    document.querySelectorAll('.nh-ctrl').forEach(el => el.classList.toggle('nh-dragging', cfgOpen));
+  }, { passive: false });
+
+  document.querySelectorAll('.cfg-arrow').forEach(b => b.addEventListener('touchstart', e => {
+    e.preventDefault(); e.stopPropagation();
+    const k = b.dataset.cfg, d = +b.dataset.dir;
     if (k === 'btnScale') cfg.btnScale = Math.min(5, Math.max(1, cfg.btnScale + d));
     if (k === 'analogScale') cfg.analogScale = Math.min(5, Math.max(2, +(cfg.analogScale + d * 0.25).toFixed(2)));
     if (k === 'analogType') cfg.analogType = cfg.analogType === 0 ? 1 : 0;
     if (k === 'opacity') cfg.opacity = Math.min(1, Math.max(0.1, +(cfg.opacity + d * 0.1).toFixed(2)));
     if (k === 'swipe') cfg.swipe = !cfg.swipe;
     save(); render();
-  });
-  document.getElementById('cfg-reset').ontouchstart = e => { e.preventDefault(); const m = cfg.mode; cfg = JSON.parse(JSON.stringify(DEF)); cfg.mode = m; save(); render(); };
+  }, { passive: false }));
+
+  document.getElementById('cfg-reset').addEventListener('touchstart', e => {
+    e.preventDefault(); e.stopPropagation();
+    const m = cfg.mode; cfg = JSON.parse(JSON.stringify(DEF)); cfg.mode = m; save(); render();
+  }, { passive: false });
 
   history.pushState({ n: 1 }, '');
   window.onpopstate = () => { history.pushState({ n: 1 }, ''); cfg.mode = cfg.mode === 'analog' ? 'arrow' : 'analog'; save(); render(); };
 
   const a0 = document.getElementById('nh-analog-0'), kn = document.getElementById('nh-stick-knob');
   let sId = null;
-  a0.ontouchstart = e => { if (cfgOpen) return; e.preventDefault(); sId = e.changedTouches[0].identifier; moveS(e.changedTouches[0]); };
+  a0.addEventListener('touchstart', e => { if (cfgOpen) return; e.preventDefault(); sId = e.changedTouches[0].identifier; moveS(e.changedTouches[0]); }, { passive: false });
   window.addEventListener('touchmove', e => { if (sId !== null && !cfgOpen) for (const t of e.changedTouches) if (t.identifier === sId) moveS(t); }, { passive: false });
   const endS = e => { for (const t of e.changedTouches) if (t.identifier === sId) { sId = null; kn.style.transform = 'translate(0,0)'; ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].forEach(k => setK(k, false)); } };
   window.addEventListener('touchend', endS); window.addEventListener('touchcancel', endS);
@@ -689,8 +717,9 @@
   const tMap = new Map(); let drag = null, off = { x: 0, y: 0 };
   window.addEventListener('touchstart', e => {
     for (const t of e.changedTouches) {
+      if (t.target.closest('#nh-icon-toggle, #nh-icon-config, #nh-config-panel')) continue;
       if (cfgOpen) {
-        const el = document.elementFromPoint(t.clientX, t.clientY), ct = el ? el.closest('.nh-ctrl') : null;
+        const ct = t.target.closest('.nh-ctrl');
         if (ct) { e.preventDefault(); drag = ct; const r = ct.getBoundingClientRect(); off = { x: t.clientX - r.left, y: t.clientY - r.top }; }
         continue;
       }
