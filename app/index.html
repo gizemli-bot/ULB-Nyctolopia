@@ -324,138 +324,21 @@
     run().catch(handleError);
  </script>
 <style>
-  #nh-overlay {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 999999;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: none;
-    font-family: "Courier New", Courier, monospace;
-  }
-  .nh-top-icon {
-    position: fixed;
-    pointer-events: auto;
-    left: 18px;
-    width: 36px;
-    height: 36px;
-    background: rgba(110, 110, 110, 0.78);
-    border: 3px solid #222;
-    box-shadow: inset 0 0 0 2px rgba(170, 170, 170, 0.35);
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #111;
-    font-weight: 900;
-    font-size: 17px;
-    z-index: 1000005;
-  }
-  #nh-icon-toggle { top: 14px; }
-  #nh-icon-config { top: 56px; }
-  #nh-icon-kb     { top: 98px; font-size: 14px; }
-  #nh-icon-enter  { left: 62px; top: 14px; width: auto; padding: 0 10px; font-size: 12px; }
-
-  .nh-ctrl {
-    position: fixed;
-    pointer-events: auto;
-    touch-action: none;
-    transform-origin: center center;
-  }
-  .nh-circle-btn {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: rgba(125, 125, 125, 0.85);
-    border: 4px solid #222;
-    box-shadow: inset 0 0 0 3px rgba(175, 175, 175, 0.45);
-    color: #141414;
-    font-weight: 900;
-    font-size: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+  #nh-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 999999; user-select: none; -webkit-user-select: none; touch-action: none; font-family: "Courier New", monospace; }
+  .nh-top-icon { position: fixed; pointer-events: auto; left: 18px; width: 36px; height: 36px; background: rgba(110,110,110,0.8); border: 3px solid #222; box-shadow: inset 0 0 0 2px rgba(170,170,170,0.35); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #111; font-weight: 900; font-size: 17px; z-index: 1000005; }
+  #nh-icon-toggle { top: 14px; } #nh-icon-config { top: 56px; } #nh-icon-kb { top: 98px; font-size: 14px; }
+  #nh-icon-enter { left: 62px; top: 14px; width: auto; padding: 0 10px; font-size: 12px; }
+  .nh-ctrl { position: fixed; pointer-events: auto; touch-action: none; transform-origin: center center; }
+  .nh-circle-btn { width: 64px; height: 64px; border-radius: 50%; background: rgba(125,125,125,0.85); border: 4px solid #222; box-shadow: inset 0 0 0 3px rgba(175,175,175,0.45); color: #141414; font-weight: 900; font-size: 30px; display: flex; align-items: center; justify-content: center; }
   .nh-circle-btn.pressed { filter: brightness(1.3); }
   .nh-dragging { outline: 2px dashed #ff0 !important; }
-
-  #nh-analog-0 {
-    width: 136px;
-    height: 136px;
-    border-radius: 50%;
-    background: rgba(110, 110, 110, 0.82);
-    border: 5px solid #222;
-    box-shadow: inset 0 0 0 14px rgba(85, 85, 85, 0.85), inset 0 0 0 18px #222;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  #nh-stick-knob {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: rgba(140, 140, 140, 0.95);
-    border: 4px solid #1e1e1e;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    color: #111;
-    pointer-events: none;
-  }
-
-  #nh-analog-1 {
-    width: 146px;
-    height: 146px;
-    border-radius: 50%;
-    background: rgba(95, 95, 95, 0.72);
-    border: 4px solid #222;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 1fr 1fr 1fr;
-  }
-  .dpad-arm {
-    background: rgba(135, 135, 135, 0.95);
-    border: 3px solid #1e1e1e;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #111;
-    font-size: 16px;
-    font-weight: 900;
-  }
-  .dpad-center {
-    background: rgba(135, 135, 135, 0.95);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .dpad-center::after {
-    content: "";
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    border: 3px solid #222;
-    background: #999;
-  }
-
-  #nh-config-panel {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 360px;
-    max-width: 82vw;
-    background: rgba(12, 12, 12, 0.88);
-    border: 3px solid rgba(255, 255, 255, 0.35);
-    padding: 14px 20px;
-    color: #fff;
-    pointer-events: auto;
-    display: none;
-    z-index: 1000004;
-    text-shadow: 2px 2px 0 #000;
-  }
+  #nh-analog-0 { width: 136px; height: 136px; border-radius: 50%; background: rgba(110,110,110,0.82); border: 5px solid #222; box-shadow: inset 0 0 0 14px rgba(85,85,85,0.85), inset 0 0 0 18px #222; display: flex; align-items: center; justify-content: center; }
+  #nh-stick-knob { width: 52px; height: 52px; border-radius: 50%; background: rgba(140,140,140,0.95); border: 4px solid #1e1e1e; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #111; pointer-events: none; }
+  #nh-analog-1 { width: 146px; height: 146px; border-radius: 50%; background: rgba(95,95,95,0.72); border: 4px solid #222; display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; }
+  .dpad-arm { background: rgba(135,135,135,0.95); border: 3px solid #1e1e1e; display: flex; align-items: center; justify-content: center; color: #111; font-size: 16px; font-weight: 900; }
+  .dpad-center { background: rgba(135,135,135,0.95); display: flex; align-items: center; justify-content: center; }
+  .dpad-center::after { content: ""; width: 16px; height: 16px; border-radius: 50%; border: 3px solid #222; background: #999; }
+  #nh-config-panel { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 360px; max-width: 82vw; background: rgba(12,12,12,0.88); border: 3px solid rgba(255,255,255,0.35); padding: 14px 20px; color: #fff; pointer-events: auto; display: none; z-index: 1000004; text-shadow: 2px 2px 0 #000; }
   #nh-config-panel h3 { margin: 0 0 12px 0; text-align: center; font-size: 19px; }
   .cfg-row { display: flex; justify-content: space-between; align-items: center; margin: 9px 0; font-size: 16px; font-weight: bold; }
   .cfg-val-box { display: flex; align-items: center; gap: 10px; min-width: 90px; justify-content: space-between; }
@@ -464,31 +347,25 @@
   .nh-hidden .nh-ctrl { display: none !important; }
   #hidden-kb-input { position: fixed; top: -100px; left: 0; opacity: 0; pointer-events: none; }
 </style>
-
-<input type="text" id="hidden-kb-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
-
+<input type="text" id="hidden-kb-input" autocomplete="off" />
 <div id="nh-overlay">
   <div class="nh-top-icon" id="nh-icon-toggle">🎮</div>
   <div class="nh-top-icon" id="nh-icon-config">🎚</div>
   <div class="nh-top-icon" id="nh-icon-kb">⌨</div>
   <div class="nh-top-icon nh-ctrl" id="nh-icon-enter" data-key="Enter">ENTER</div>
-
   <div class="nh-ctrl nh-analog-grp" id="nh-analog-0"><div id="nh-stick-knob">♥</div></div>
   <div class="nh-ctrl nh-analog-grp" id="nh-analog-1" style="display:none;">
     <div></div><div class="dpad-arm" data-dpad="ArrowUp">▲</div><div></div>
     <div class="dpad-arm" data-dpad="ArrowLeft">◀</div><div class="dpad-center"></div><div class="dpad-arm" data-dpad="ArrowRight">▶</div>
     <div></div><div class="dpad-arm" data-dpad="ArrowDown">▼</div><div></div>
   </div>
-
   <div class="nh-ctrl nh-circle-btn nh-arrow-grp" id="btn-left" data-key="ArrowLeft">←</div>
   <div class="nh-ctrl nh-circle-btn nh-arrow-grp" id="btn-right" data-key="ArrowRight">→</div>
   <div class="nh-ctrl nh-circle-btn nh-arrow-grp" id="btn-up" data-key="ArrowUp">↑</div>
   <div class="nh-ctrl nh-circle-btn nh-arrow-grp" id="btn-down" data-key="ArrowDown">↓</div>
-
   <div class="nh-ctrl nh-circle-btn" id="btn-z" data-key="z">Z</div>
   <div class="nh-ctrl nh-circle-btn" id="btn-x" data-key="x">X</div>
   <div class="nh-ctrl nh-circle-btn" id="btn-c" data-key="c">C</div>
-
   <div id="nh-config-panel">
     <h3>Controls Config</h3>
     <div class="cfg-row"><span>Button Scale</span><div class="cfg-val-box"><span class="cfg-arrow" data-cfg="btnScale" data-dir="-1">&lt;</span><span id="val-btnScale">3</span><span class="cfg-arrow" data-cfg="btnScale" data-dir="1">&gt;</span></div></div>
@@ -498,213 +375,119 @@
     <div class="cfg-row"><span>Swipe Buttons</span><div class="cfg-val-box"><span class="cfg-arrow" data-cfg="swipe" data-dir="-1">&lt;</span><span id="val-swipe">ON</span><span class="cfg-arrow" data-cfg="swipe" data-dir="1">&gt;</span></div></div>
     <div id="cfg-reset">Reset Config</div>
   </div>
-</div><script>
+</div>
+<script>
 (function() {
-  const DEFAULT_CFG = { mode: 'analog', btnScale: 3, analogScale: 3.5, analogType: 0, opacity: 0.50, swipe: true, pos: {} };
-  let cfg = JSON.parse(localStorage.getItem('nh_ctrl_cfg_v2') || 'null') || JSON.parse(JSON.stringify(DEFAULT_CFG));
-  let configOpen = false, controlsVisible = true;
+  const DEF = { mode: 'analog', btnScale: 3, analogScale: 3.5, analogType: 0, opacity: 0.50, swipe: true, pos: {} };
+  let cfg = JSON.parse(localStorage.getItem('nh_cfg_v3') || 'null') || JSON.parse(JSON.stringify(DEF));
+  let cfgOpen = false, vis = true;
+  const kMap = { ArrowUp:[38,'ArrowUp'], ArrowDown:[40,'ArrowDown'], ArrowLeft:[37,'ArrowLeft'], ArrowRight:[39,'ArrowRight'], z:[90,'KeyZ'], x:[88,'KeyX'], c:[67,'KeyC'], Enter:[13,'Enter'] };
+  const held = {};
 
-  const keyInfo = {
-    'ArrowUp': { key: 'ArrowUp', code: 'ArrowUp', keyCode: 38 },
-    'ArrowDown': { key: 'ArrowDown', code: 'ArrowDown', keyCode: 40 },
-    'ArrowLeft': { key: 'ArrowLeft', code: 'ArrowLeft', keyCode: 37 },
-    'ArrowRight': { key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 },
-    'z': { key: 'z', code: 'KeyZ', keyCode: 90 },
-    'x': { key: 'x', code: 'KeyX', keyCode: 88 },
-    'c': { key: 'c', code: 'KeyC', keyCode: 67 },
-    'Enter': { key: 'Enter', code: 'Enter', keyCode: 13 }
-  };
-
-  const heldKeys = {};
-  function sendKey(type, k) {
-    const info = keyInfo[k] || { key: k, code: '', keyCode: k.toUpperCase().charCodeAt(0) };
-    const ev = new KeyboardEvent(type, { key: info.key, code: info.code, keyCode: info.keyCode, which: info.keyCode, bubbles: true, cancelable: true });
-    document.dispatchEvent(ev); window.dispatchEvent(ev);
-    const c = document.querySelector('canvas'); if (c) c.dispatchEvent(ev);
+  function fire(t, k) {
+    const m = kMap[k] || [k.toUpperCase().charCodeAt(0), ''];
+    const e = new KeyboardEvent(t, { key: k, code: m[1], keyCode: m[0], which: m[0], bubbles: true });
+    document.dispatchEvent(e); window.dispatchEvent(e);
+    const cv = document.querySelector('canvas'); if (cv) cv.dispatchEvent(e);
   }
-  function setKeyState(k, down) {
+  function setK(k, d) {
     if (!k) return;
-    if (down && !heldKeys[k]) { heldKeys[k] = true; sendKey('keydown', k); }
-    else if (!down && heldKeys[k]) { heldKeys[k] = false; sendKey('keyup', k); }
+    if (d && !held[k]) { held[k] = true; fire('keydown', k); }
+    else if (!d && held[k]) { held[k] = false; fire('keyup', k); }
   }
-  function saveCfg() { localStorage.setItem('nh_ctrl_cfg_v2', JSON.stringify(cfg)); }
+  function save() { localStorage.setItem('nh_cfg_v3', JSON.stringify(cfg)); }
 
-  function applyLayout() {
-    const setAnchor = (id, styles) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const custom = cfg.pos[cfg.mode + '_' + id];
-      if (custom) {
-        el.style.right = 'auto'; el.style.bottom = 'auto';
-        el.style.left = custom.x + 'px'; el.style.top = custom.y + 'px';
-      } else {
-        el.style.left = styles.left || 'auto';
-        el.style.right = styles.right || 'auto';
-        el.style.top = styles.top || 'auto';
-        el.style.bottom = styles.bottom || 'auto';
-      }
+  function place() {
+    const set = (id, s) => {
+      const el = document.getElementById(id); if (!el) return;
+      const p = cfg.pos[cfg.mode + '_' + id];
+      if (p) { el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; }
+      else { el.style.left = s.l || 'auto'; el.style.right = s.r || 'auto'; el.style.top = s.t || 'auto'; el.style.bottom = s.b || 'auto'; }
     };
-
     if (cfg.mode === 'analog') {
-      setAnchor('nh-analog-0', { left: '42px', bottom: '28px' });
-      setAnchor('nh-analog-1', { left: '38px', bottom: '24px' });
-      setAnchor('btn-z', { right: '185px', bottom: '32px' });
-      setAnchor('btn-x', { right: '108px', bottom: '74px' });
-      setAnchor('btn-c', { right: '30px',  bottom: '116px' });
+      set('nh-analog-0', { l: '42px', b: '28px' }); set('nh-analog-1', { l: '38px', b: '24px' });
+      set('btn-z', { r: '185px', b: '32px' }); set('btn-x', { r: '108px', b: '74px' }); set('btn-c', { r: '30px', b: '116px' });
     } else {
-      setAnchor('btn-left',  { left: '26px',  bottom: '22px' });
-      setAnchor('btn-right', { left: '104px', bottom: '22px' });
-      setAnchor('btn-c',     { right: '96px', bottom: '246px' });
-      setAnchor('btn-z',     { right: '96px', bottom: '170px' });
-      setAnchor('btn-x',     { right: '20px', bottom: '170px' });
-      setAnchor('btn-up',    { right: '20px', bottom: '96px' });
-      setAnchor('btn-down',  { right: '20px', bottom: '22px' });
+      set('btn-left', { l: '26px', b: '22px' }); set('btn-right', { l: '104px', b: '22px' });
+      set('btn-c', { r: '96px', b: '246px' }); set('btn-z', { r: '96px', b: '170px' }); set('btn-x', { r: '20px', b: '170px' });
+      set('btn-up', { r: '20px', b: '96px' }); set('btn-down', { r: '20px', b: '22px' });
     }
   }
 
-  function renderState() {
-    const isAnalog = cfg.mode === 'analog';
-    document.querySelectorAll('.nh-arrow-grp').forEach(el => el.style.display = isAnalog ? 'none' : 'flex');
-    document.getElementById('nh-analog-0').style.display = (isAnalog && cfg.analogType === 0) ? 'flex' : 'none';
-    document.getElementById('nh-analog-1').style.display = (isAnalog && cfg.analogType === 1) ? 'grid' : 'none';
-    document.querySelectorAll('.analog-only-cfg').forEach(el => el.style.display = isAnalog ? 'flex' : 'none');
-
-    const bScale = cfg.btnScale / 3, aScale = cfg.analogScale / 3.5;
-    document.querySelectorAll('.nh-circle-btn').forEach(el => { el.style.transform = `scale(${bScale})`; el.style.opacity = cfg.opacity; });
-    document.querySelectorAll('.nh-analog-grp').forEach(el => { el.style.transform = `scale(${aScale})`; el.style.opacity = cfg.opacity; });
-
+  function render() {
+    const isA = cfg.mode === 'analog';
+    document.querySelectorAll('.nh-arrow-grp').forEach(e => e.style.display = isA ? 'none' : 'flex');
+    document.getElementById('nh-analog-0').style.display = (isA && cfg.analogType === 0) ? 'flex' : 'none';
+    document.getElementById('nh-analog-1').style.display = (isA && cfg.analogType === 1) ? 'grid' : 'none';
+    document.querySelectorAll('.analog-only-cfg').forEach(e => e.style.display = isA ? 'flex' : 'none');
+    document.querySelectorAll('.nh-circle-btn').forEach(e => { e.style.transform = `scale(${cfg.btnScale/3})`; e.style.opacity = cfg.opacity; });
+    document.querySelectorAll('.nh-analog-grp').forEach(e => { e.style.transform = `scale(${cfg.analogScale/3.5})`; e.style.opacity = cfg.opacity; });
     document.getElementById('val-btnScale').textContent = cfg.btnScale.toFixed(0);
     document.getElementById('val-analogScale').textContent = cfg.analogScale.toFixed(2);
     document.getElementById('val-analogType').textContent = cfg.analogType;
     document.getElementById('val-opacity').textContent = cfg.opacity.toFixed(2);
     document.getElementById('val-swipe').textContent = cfg.swipe ? 'ON' : 'OFF';
-    applyLayout();
+    place();
   }
 
-  document.getElementById('nh-icon-toggle').addEventListener('touchstart', e => {
-    e.preventDefault(); e.stopPropagation();
-    controlsVisible = !controlsVisible;
-    document.getElementById('nh-overlay').classList.toggle('nh-hidden', !controlsVisible);
-  }, { passive: false });
+  document.getElementById('nh-icon-toggle').ontouchstart = e => { e.preventDefault(); vis = !vis; document.getElementById('nh-overlay').classList.toggle('nh-hidden', !vis); };
+  document.getElementById('nh-icon-config').ontouchstart = e => { e.preventDefault(); cfgOpen = !cfgOpen; document.getElementById('nh-config-panel').style.display = cfgOpen ? 'block' : 'none'; document.querySelectorAll('.nh-ctrl').forEach(el => el.classList.toggle('nh-dragging', cfgOpen)); };
+  const kb = document.getElementById('hidden-kb-input');
+  document.getElementById('nh-icon-kb').ontouchstart = e => { e.preventDefault(); kb.value = ''; kb.focus(); };
+  kb.oninput = () => { if (kb.value) { const c = kb.value.slice(-1); fire('keydown', c); setTimeout(() => fire('keyup', c), 40); kb.value = ''; } };
 
-  document.getElementById('nh-icon-config').addEventListener('touchstart', e => {
-    e.preventDefault(); e.stopPropagation();
-    configOpen = !configOpen;
-    document.getElementById('nh-config-panel').style.display = configOpen ? 'block' : 'none';
-    document.querySelectorAll('.nh-ctrl').forEach(el => el.classList.toggle('nh-dragging', configOpen));
-  }, { passive: false });
-
-  const kbInput = document.getElementById('hidden-kb-input');
-  document.getElementById('nh-icon-kb').addEventListener('touchstart', e => {
-    e.preventDefault(); e.stopPropagation(); kbInput.value = ''; kbInput.focus();
-  }, { passive: false });
-  kbInput.addEventListener('input', () => {
-    if (kbInput.value.length > 0) {
-      const ch = kbInput.value.slice(-1);
-      sendKey('keydown', ch); setTimeout(() => sendKey('keyup', ch), 40);
-      kbInput.value = '';
-    }
+  document.querySelectorAll('.cfg-arrow').forEach(b => b.ontouchstart = e => {
+    e.preventDefault(); const k = b.dataset.cfg, d = +b.dataset.dir;
+    if (k === 'btnScale') cfg.btnScale = Math.min(5, Math.max(1, cfg.btnScale + d));
+    if (k === 'analogScale') cfg.analogScale = Math.min(5, Math.max(2, +(cfg.analogScale + d * 0.25).toFixed(2)));
+    if (k === 'analogType') cfg.analogType = cfg.analogType === 0 ? 1 : 0;
+    if (k === 'opacity') cfg.opacity = Math.min(1, Math.max(0.1, +(cfg.opacity + d * 0.1).toFixed(2)));
+    if (k === 'swipe') cfg.swipe = !cfg.swipe;
+    save(); render();
   });
+  document.getElementById('cfg-reset').ontouchstart = e => { e.preventDefault(); const m = cfg.mode; cfg = JSON.parse(JSON.stringify(DEF)); cfg.mode = m; save(); render(); };
 
-  document.querySelectorAll('.cfg-arrow').forEach(btn => {
-    btn.addEventListener('touchstart', e => {
-      e.preventDefault(); e.stopPropagation();
-      const k = btn.dataset.cfg, d = parseInt(btn.dataset.dir);
-      if (k === 'btnScale') cfg.btnScale = Math.min(5, Math.max(1, cfg.btnScale + d));
-      if (k === 'analogScale') cfg.analogScale = Math.min(5, Math.max(2, +(cfg.analogScale + d * 0.25).toFixed(2)));
-      if (k === 'analogType') cfg.analogType = cfg.analogType === 0 ? 1 : 0;
-      if (k === 'opacity') cfg.opacity = Math.min(1, Math.max(0.1, +(cfg.opacity + d * 0.1).toFixed(2)));
-      if (k === 'swipe') cfg.swipe = !cfg.swipe;
-      saveCfg(); renderState();
-    }, { passive: false });
-  });
+  history.pushState({ n: 1 }, '');
+  window.onpopstate = () => { history.pushState({ n: 1 }, ''); cfg.mode = cfg.mode === 'analog' ? 'arrow' : 'analog'; save(); render(); };
 
-  document.getElementById('cfg-reset').addEventListener('touchstart', e => {
-    e.preventDefault(); e.stopPropagation();
-    const keepMode = cfg.mode;
-    cfg = JSON.parse(JSON.stringify(DEFAULT_CFG)); cfg.mode = keepMode;
-    saveCfg(); renderState();
-  }, { passive: false });
-
-  history.pushState({ nh: 1 }, '');
-  window.addEventListener('popstate', () => {
-    history.pushState({ nh: 1 }, '');
-    cfg.mode = cfg.mode === 'analog' ? 'arrow' : 'analog';
-    saveCfg(); renderState();
-  });
-
-  const analog0 = document.getElementById('nh-analog-0'), knob = document.getElementById('nh-stick-knob');
-  let stickTouchId = null;
-  analog0.addEventListener('touchstart', e => {
-    if (configOpen) return; e.preventDefault();
-    const t = e.changedTouches[0]; stickTouchId = t.identifier; updateStick(t.clientX, t.clientY);
-  }, { passive: false });
-  window.addEventListener('touchmove', e => {
-    if (stickTouchId === null || configOpen) return;
-    for (const t of e.changedTouches) { if (t.identifier === stickTouchId) updateStick(t.clientX, t.clientY); }
-  }, { passive: false });
-  function resetStick(e) {
-    if (stickTouchId === null) return;
-    for (const t of e.changedTouches) {
-      if (t.identifier === stickTouchId) {
-        stickTouchId = null; knob.style.transform = 'translate(0px, 0px)';
-        ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].forEach(k => setKeyState(k, false));
-      }
-    }
-  }
-  window.addEventListener('touchend', resetStick); window.addEventListener('touchcancel', resetStick);
-  function updateStick(cx, cy) {
-    const r = analog0.getBoundingClientRect(), dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
-    const maxR = r.width * 0.32, dist = Math.hypot(dx, dy), angle = Math.atan2(dy, dx), clamped = Math.min(dist, maxR);
-    knob.style.transform = `translate(${Math.cos(angle)*clamped}px, ${Math.sin(angle)*clamped}px)`;
-    const dead = r.width * 0.12;
-    setKeyState('ArrowRight', dx > dead); setKeyState('ArrowLeft', dx < -dead);
-    setKeyState('ArrowDown', dy > dead); setKeyState('ArrowUp', dy < -dead);
+  const a0 = document.getElementById('nh-analog-0'), kn = document.getElementById('nh-stick-knob');
+  let sId = null;
+  a0.ontouchstart = e => { if (cfgOpen) return; e.preventDefault(); sId = e.changedTouches[0].identifier; moveS(e.changedTouches[0]); };
+  window.addEventListener('touchmove', e => { if (sId !== null && !cfgOpen) for (const t of e.changedTouches) if (t.identifier === sId) moveS(t); }, { passive: false });
+  const endS = e => { for (const t of e.changedTouches) if (t.identifier === sId) { sId = null; kn.style.transform = 'translate(0,0)'; ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].forEach(k => setK(k, false)); } };
+  window.addEventListener('touchend', endS); window.addEventListener('touchcancel', endS);
+  function moveS(t) {
+    const r = a0.getBoundingClientRect(), dx = t.clientX - (r.left + r.width/2), dy = t.clientY - (r.top + r.height/2);
+    const mR = r.width * 0.32, dist = Math.min(Math.hypot(dx, dy), mR), ang = Math.atan2(dy, dx);
+    kn.style.transform = `translate(${Math.cos(ang)*dist}px, ${Math.sin(ang)*dist}px)`;
+    const d = r.width * 0.12;
+    setK('ArrowRight', dx > d); setK('ArrowLeft', dx < -d); setK('ArrowDown', dy > d); setK('ArrowUp', dy < -d);
   }
 
-  const touchBtnMap = new Map();
-  let dragTarget = null, dragOffset = { x: 0, y: 0 };
-  document.getElementById('nh-overlay').addEventListener('touchstart', e => {
+  const tMap = new Map(); let drag = null, off = { x: 0, y: 0 };
+  const ov = document.getElementById('nh-overlay');
+  ov.addEventListener('touchstart', e => {
     for (const t of e.changedTouches) {
-      const el = document.elementFromPoint(t.clientX, t.clientY), ctrl = el ? el.closest('.nh-ctrl') : null;
-      if (!ctrl) continue; e.preventDefault();
-      if (configOpen) {
-        dragTarget = ctrl; const rect = ctrl.getBoundingClientRect();
-        dragOffset.x = t.clientX - rect.left; dragOffset.y = t.clientY - rect.top; return;
-      }
-      const dpadKey = el.dataset.dpad, btnKey = dpadKey || ctrl.dataset.key;
-      if (btnKey) { touchBtnMap.set(t.identifier, { el: dpadKey ? el : ctrl, key: btnKey }); (dpadKey ? el : ctrl).classList.add('pressed'); setKeyState(btnKey, true); }
+      const el = document.elementFromPoint(t.clientX, t.clientY), ct = el ? el.closest('.nh-ctrl') : null;
+      if (!ct) continue; e.preventDefault();
+      if (cfgOpen) { drag = ct; const r = ct.getBoundingClientRect(); off = { x: t.clientX - r.left, y: t.clientY - r.top }; return; }
+      const k = el.dataset.dpad || ct.dataset.key;
+      if (k) { tMap.set(t.identifier, { el: el.dataset.dpad ? el : ct, k }); (el.dataset.dpad ? el : ct).classList.add('pressed'); setK(k, true); }
     }
   }, { passive: false });
-  document.getElementById('nh-overlay').addEventListener('touchmove', e => {
+  ov.addEventListener('touchmove', e => {
     for (const t of e.changedTouches) {
-      if (configOpen && dragTarget) {
-        e.preventDefault();
-        const nx = Math.round(t.clientX - dragOffset.x), ny = Math.round(t.clientY - dragOffset.y);
-        dragTarget.style.right = 'auto'; dragTarget.style.bottom = 'auto';
-        dragTarget.style.left = nx + 'px'; dragTarget.style.top = ny + 'px';
-        cfg.pos[cfg.mode + '_' + dragTarget.id] = { x: nx, y: ny }; saveCfg(); return;
-      }
+      if (cfgOpen && drag) { e.preventDefault(); const nx = Math.round(t.clientX - off.x), ny = Math.round(t.clientY - off.y); drag.style.right = 'auto'; drag.style.bottom = 'auto'; drag.style.left = nx + 'px'; drag.style.top = ny + 'px'; cfg.pos[cfg.mode + '_' + drag.id] = { x: nx, y: ny }; save(); return; }
       if (!cfg.swipe) continue;
-      const prev = touchBtnMap.get(t.identifier), el = document.elementFromPoint(t.clientX, t.clientY), ctrl = el ? el.closest('.nh-ctrl') : null;
-      const dpadKey = el ? el.dataset.dpad : null, nextKey = dpadKey || (ctrl ? ctrl.dataset.key : null), nextEl = dpadKey ? el : ctrl;if (prev && prev.key !== nextKey) {
-prev.el.classList.remove('pressed'); setKeyState(prev.key, false);
-if (nextKey) { nextEl.classList.add('pressed'); setKeyState(nextKey, true); touchBtnMap.set(t.identifier, { el: nextEl, key: nextKey }); }
-else touchBtnMap.delete(t.identifier);
-}
-}
-}, { passive: false });
-function endOverlayTouch(e) {
-dragTarget = null;
-for (const t of e.changedTouches) {
-const prev = touchBtnMap.get(t.identifier);
-if (prev) { prev.el.classList.remove('pressed'); setKeyState(prev.key, false); touchBtnMap.delete(t.identifier); }
-}
-}
-document.getElementById('nh-overlay').addEventListener('touchend', endOverlayTouch);
-document.getElementById('nh-overlay').addEventListener('touchcancel', endOverlayTouch);
-window.addEventListener('resize', applyLayout);
-renderState();
+      const p = tMap.get(t.identifier), el = document.elementFromPoint(t.clientX, t.clientY), ct = el ? el.closest('.nh-ctrl') : null;
+      const nk = el ? (el.dataset.dpad || (ct ? ct.dataset.key : null)) : null, nel = (el && el.dataset.dpad) ? el : ct;
+      if (p && p.k !== nk) { p.el.classList.remove('pressed'); setK(p.k, false); if (nk) { nel.classList.add('pressed'); setK(nk, true); tMap.set(t.identifier, { el: nel, k: nk }); } else tMap.delete(t.identifier); }
+    }
+  }, { passive: false });
+  const endOv = e => { drag = null; for (const t of e.changedTouches) { const p = tMap.get(t.identifier); if (p) { p.el.classList.remove('pressed'); setK(p.k, false); tMap.delete(t.identifier); } } };
+  ov.addEventListener('touchend', endOv); ov.addEventListener('touchcancel', endOv);
+  render();
 })();
+</script>
  </body> 
 </html>
